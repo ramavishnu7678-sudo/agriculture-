@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriGrow — Smart Agriculture Assistant</title>
+  <meta name="description" content="Simple agriculture helper with weather insights and a crop planner.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌱</span>
+        <span class="brand-name">AgriGrow</span>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#weather">Weather</a>
+        <a href="#planner">Crop Planner</a>
+        <a href="#plans">My Plans</a>
+      </nav>
+    </div>
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="hero-kicker">Smart agriculture assistant</p>
+        <h1>Smarter farming made simple</h1>
+        <p>Check local weather, plan crops with timelines, and store your plans so you can come back to them later.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#planner">Create a crop plan</a>
+          <a class="btn btn-secondary" href="#weather">View weather &amp; forecast</a>
+        </div>
+        <p class="hero-footnote">Runs fully in your browser. No login. No data is sent about your plans.</p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">What you can do</h2>
+        <div class="grid three">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⛅</div>
+            <h3>Weather insights</h3>
+            <p>Get current conditions for your location to schedule irrigation and spraying wisely.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧑‍🌾</div>
+            <h3>Crop planner</h3>
+            <p>Estimate harvest dates and see watering guidance tailored to your climate.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧪</div>
+            <h3>Practical tips</h3>
+            <p>Soil and fertility reminders at the right time in your crop cycle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="weather" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Local weather</h2>
+        <form id="weather-form" class="form" aria-label="Weather lookup">
+          <label for="weather-city">City or village</label>
+          <div class="row">
+            <input id="weather-city" name="city" type="text" placeholder="e.g., Coimbatore" autocomplete="off" required>
+            <button id="weather-btn" type="submit" class="btn btn-primary">Get weather</button>
+          </div>
+        </form>
+        <div id="weather-result" class="result" role="status" aria-live="polite"></div>
+        <div id="forecast-result" class="result result-secondary" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="planner" class="section">
+      <div class="container">
+        <h2 class="section-title">Crop planner</h2>
+        <form id="planner-form" class="form" aria-label="Crop planning">
+          <div class="grid two">
+            <div class="field">
+              <label for="crop-select">Crop</label>
+              <select id="crop-select" name="crop" required>
+                <option value="">Choose a crop…</option>
+                <option value="tomato">Tomato</option>
+                <option value="wheat">Wheat</option>
+                <option value="maize">Maize</option>
+                <option value="rice">Rice</option>
+                <option value="soybean">Soybean</option>
+                <option value="potato">Potato</option>
+                <option value="cotton">Cotton</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="planting-date">Planting date</label>
+              <input id="planting-date" name="planting" type="date" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="region-select">Climate</label>
+            <select id="region-select" name="climate" required>
+              <option value="">Choose climate…</option>
+              <option value="tropical">Tropical</option>
+              <option value="temperate">Temperate</option>
+              <option value="arid">Arid/Semi‑arid</option>
+              <option value="humid">Humid/Sub‑humid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="area-input">Area (optional)</label>
+            <input id="area-input" name="area" type="number" min="0" step="0.1" placeholder="Field size in acres">
+            <p class="input-help">Used to estimate total water and fertilizer requirement.</p>
+          </div>
+          <div class="cta-row">
+            <button id="planner-btn" type="submit" class="btn btn-primary">Create plan</button>
+            <button id="planner-clear" type="button" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+        <div id="planner-result" class="result" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="plans" class="section alt">
+      <div class="container">
+        <h2 class="section-title">My saved plans</h2>
+        <p class="section-intro">Plans are stored only in this browser (local to this device). You can reopen them any time.</p>
+        <div id="plans-empty" class="muted">No saved plans yet. Create a plan above and click “Save this plan”.</div>
+        <div id="plans-list" class="plans-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> AgriGrow. Built for farmers and growers by <strong>Rama Vishnu</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
